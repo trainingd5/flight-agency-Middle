@@ -25,11 +25,11 @@ export default function AdminLoginPage() {
     const res = await adminLogin(username, password);
 
     if (res.success && res.user && res.token) {
-      // بررسی امنیت دوم: آیا واقعا این کسی که لاگین کرد نقش Admin داره؟
+
       const isActuallyAdmin = res.user.roles?.some(r => r.toLowerCase() === 'admin');
       if (isActuallyAdmin) {
         loginState(res.user, res.token);
-        router.push('/admin-panel'); // هدایت به پنل اختصاصی ادمین
+        router.push('/admin-panel'); 
       } else {
         setError('Unauthorized: You are not an admin.');
       }
@@ -44,14 +44,14 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-[340px] bg-white border border-slate-800 shadow-2xl rounded-none">
         
-        {/* هدر مخصوص لاگین ادمین */}
+
         <div className="bg-emerald-950 p-6 flex flex-col items-center border-b-4 border-emerald-600">
           <ShieldAlert className="w-10 h-10 text-emerald-500 mb-3" />
           <h1 className="text-white font-black uppercase tracking-widest text-sm">System Administration</h1>
           <p className="text-emerald-700/60 font-bold text-[9px] mt-1 tracking-widest">AUTHORIZED PERSONNEL ONLY</p>
         </div>
 
-        {/* فرم */}
+
         <form onSubmit={handleLogin} className="p-6 space-y-5">
           {error && (
             <div className="bg-red-950 border border-red-800 text-red-500 p-3 text-[10px] font-black text-center uppercase tracking-wider rounded-none">

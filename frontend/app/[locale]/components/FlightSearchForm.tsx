@@ -17,8 +17,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
 import { AirportSelector } from './AirportSelector';
-import { airports } from '@/lib/constants'; // 🔥 وارد کردن لیست فرودگاه‌ها از فایل مرکزی 🔥
-
+import { airports } from '@/lib/constants'; 
 const FormSchema = z.object({
   origin: z.string().min(3, "Required"),
   destination: z.string().min(3, "Required"),
@@ -71,7 +70,7 @@ export function FlightSearchForm() {
 
       <Form {...form}>
         <form 
-          dir="ltr" // فرم همیشه چپ‌چین می‌ماند
+          dir="ltr" 
           onSubmit={form.handleSubmit(onSubmit)} 
           className="flex flex-col md:flex-row w-full max-w-4xl mx-auto -mt-6 bg-white border border-slate-300 shadow-xl rounded-none overflow-hidden"
         >
@@ -83,7 +82,7 @@ export function FlightSearchForm() {
               <FormItem className="flex-1 border-b md:border-b-0 md:border-r border-slate-200 relative pt-3">
                 <div className="absolute top-1.5 left-3 z-10 text-[9px] font-black text-emerald-800 uppercase tracking-tighter">{t('from')}</div>
                 <div className="pt-1">
-                  {/* ارسال آرایه فرودگاه‌ها به کامپوننت Selector */}
+
                   <AirportSelector field={field} form={form} placeholder="Origin" icon={PlaneTakeoff} airports={airports} />
                 </div>
                 <FormMessage className="text-[9px] absolute bottom-0 left-3" />

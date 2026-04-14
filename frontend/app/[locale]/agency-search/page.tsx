@@ -8,7 +8,7 @@ import { FlightSearchForm } from '../components/FlightSearchForm';
 import { FlightCard } from '../components/FlightCard';
 import { PlaneLanding, ShieldCheck, Loader2 } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import { useRouter } from '@/i18n/routing'; // روتر مخصوص چندزبانه
+import { useRouter } from '@/i18n/routing'; 
 import { useTranslations } from 'next-intl';
 
 export default function AgencySearchPage() {
@@ -21,7 +21,7 @@ export default function AgencySearchPage() {
   const [searchResults, setSearchResults] = useState<any>(null);
   const [isSearching, setIsSearching] = useState(false);
 
-  // محافظت از صفحه (فقط آژانس و ادمین)
+
   useEffect(() => {
     if (user === null && typeof window !== 'undefined' && localStorage.getItem('token')) return;
     
@@ -35,7 +35,7 @@ export default function AgencySearchPage() {
     }
   }, [user, router]);
 
-  // انجام جستجو اگر پارامتر در URL بود
+
   useEffect(() => {
     const origin = searchParams.get('origin');
     const destination = searchParams.get('destination');
@@ -60,7 +60,7 @@ export default function AgencySearchPage() {
 
   return (
     <main className="min-h-screen bg-slate-50 pb-12 font-sans text-sm">
-      {/* ================= هدر صفحه ================= */}
+
       <div className="bg-slate-900 pt-16 pb-24 px-4 text-center relative overflow-hidden">
         <div className="absolute top-4 right-4 bg-emerald-900 text-emerald-100 px-3 py-1 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 border border-emerald-700 shadow-sm">
           <ShieldCheck className="w-3 h-3" /> {t('authorizedOnly')}
@@ -73,16 +73,15 @@ export default function AgencySearchPage() {
         </p>
       </div>
 
-      {/* ================= فرم جستجو ================= */}
-      {/* فرم دقیقاً هم‌تراز با ستون وسط (max-w-4xl) */}
+
       <div className="container mx-auto px-4 relative z-20">
         <FlightSearchForm />
       </div>
 
-      {/* ================= بدنه اصلی (۳ ستونه: سایدبار - نتایج - سایدبار) ================= */}
+
       <div className="container mx-auto px-4 mt-8 flex justify-center items-start gap-4">
         
-        {/* ۱. سایدبار چپ (فقط در دسکتاپ) - چسبنده با عرض w-36 */}
+
         <aside className="hidden lg:flex w-52 sticky top-6 self-start flex-shrink-0">
           <div className="bg-white border border-slate-200 rounded-none h-[60rem] w-full flex items-center justify-center shadow-sm border-l-4 border-l-emerald-800">
             <span className="text-slate-200 font-black text-2xl uppercase tracking-[0.6em] [writing-mode:vertical-lr] rotate-180">
@@ -91,10 +90,10 @@ export default function AgencySearchPage() {
           </div>
         </aside>
 
-        {/* ۲. ستون وسط (نتایج جستجو) - عرض ثابت و قفل شده روی max-w-4xl */}
+
         <section className="w-full max-w-4xl flex-shrink-0">
           
-          {/* لودینگ */}
+
           {isSearching && (
              <div className="py-20 flex flex-col items-center justify-center bg-white border border-slate-200 shadow-sm rounded-none">
                <Loader2 className="w-10 h-10 animate-spin text-emerald-800 mb-4" />
@@ -104,10 +103,11 @@ export default function AgencySearchPage() {
              </div>
           )}
 
-          {/* نتایج خام Sabre */}
+
+          {/* sabre result */}
           {hasSearched && !isSearching && searchResults && (
             <div className="space-y-3">
-              {/* هدر نتایج */}
+
               <div className="bg-white p-3 border border-slate-200 flex justify-between items-center shadow-sm rounded-none">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-700" />
@@ -120,7 +120,7 @@ export default function AgencySearchPage() {
                 </div>
               </div>
 
-              {/* کارت‌ها */}
+
               <div className="grid grid-cols-1 gap-3">
                 {searchResults.flights?.length > 0 ? (
                   searchResults.flights.map((flight: any) => (
@@ -139,7 +139,7 @@ export default function AgencySearchPage() {
           )}
         </section>
 
-        {/* ۳. سایدبار راست (فقط در دسکتاپ) - چسبنده با عرض w-36 */}
+
         <aside className="hidden lg:flex w-52 sticky top-6 self-start flex-shrink-0">
           <div className="bg-white border border-slate-200 rounded-none h-[60rem] w-full flex items-center justify-center shadow-sm border-r-4 border-r-emerald-800">
             <span className="text-slate-200 font-black text-2xl uppercase tracking-[0.6em] [writing-mode:vertical-lr]">

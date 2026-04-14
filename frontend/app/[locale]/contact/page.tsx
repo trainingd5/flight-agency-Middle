@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label';
 export default function ContactPage() {
   const t = useTranslations('ContactUs');
   
-  // استیت‌های فرم تماس
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -18,12 +18,12 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // شبیه‌سازی ارسال پیام (چون فعلاً API برای Contact نداریم)
+
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
       
-      // پاک کردن پیام موفقیت بعد از ۵ ثانیه
+
       setTimeout(() => setIsSuccess(false), 5000);
     }, 1500);
   };
@@ -31,9 +31,9 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-slate-50 font-sans text-sm pb-20">
       
-      {/* --- بخش هدر --- */}
+
       <div className="bg-slate-900 pt-20 pb-28 px-4 text-center relative overflow-hidden">
-        {/* افکت پس‌زمینه */}
+
         <div className="absolute inset-0 bg-emerald-950/20 mix-blend-multiply"></div>
         <div className="absolute top-0 left-0 w-full h-1 bg-emerald-600"></div>
         
@@ -45,11 +45,11 @@ export default function ContactPage() {
         </p>
       </div>
 
-      {/* --- بخش محتوای اصلی (۲ ستونه) --- */}
+
       <div className="container mx-auto px-4 -mt-12 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-white border border-slate-300 shadow-2xl rounded-none">
           
-          {/* ستون اول: اطلاعات تماس (۴ ستون از ۱۲ ستون در دسکتاپ) */}
+
           <div className="col-span-1 lg:col-span-5 bg-emerald-950 p-8 md:p-12 text-emerald-50 border-r-4 border-emerald-800">
             <div className="flex items-center gap-2 mb-8">
               <MessageSquare className="w-6 h-6 text-emerald-400" />
@@ -64,7 +64,7 @@ export default function ContactPage() {
             </p>
 
             <div className="space-y-8">
-              {/* آدرس */}
+
               <div className="flex items-start gap-4">
                 <div className="bg-emerald-900 p-3 flex-shrink-0">
                   <MapPin className="w-5 h-5 text-emerald-400" />
@@ -75,7 +75,8 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* تلفن */}
+
+              
               <div className="flex items-start gap-4">
                 <div className="bg-emerald-900 p-3 flex-shrink-0">
                   <Phone className="w-5 h-5 text-emerald-400" />
@@ -86,7 +87,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* ایمیل */}
+
               <div className="flex items-start gap-4">
                 <div className="bg-emerald-900 p-3 flex-shrink-0">
                   <Mail className="w-5 h-5 text-emerald-400" />
@@ -99,7 +100,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* ستون دوم: فرم تماس (۷ ستون منهای ۱ برای فاصله) */}
+
           <div className="col-span-1 lg:col-span-7 p-8 md:p-12 bg-white">
             <h2 className="text-2xl font-black text-slate-900 mb-8 uppercase tracking-tighter border-b border-slate-100 pb-4">
               {t('formTitle')}

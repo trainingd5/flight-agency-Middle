@@ -10,7 +10,6 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen bg-white font-sans text-sm pb-20">
       
-      {/* --- بخش هدر (تیره و شارپ) --- */}
       <div className="bg-emerald-950 pt-20 pb-28 px-4 text-center border-b border-emerald-900">
         <h1 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tighter uppercase">
           {t('title')}
@@ -20,11 +19,9 @@ export default function AboutPage() {
         </p>
       </div>
 
-      {/* --- بخش محتوای اصلی (۲ ستونه) --- */}
       <div className="container mx-auto px-4 -mt-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 bg-white border border-slate-300 shadow-2xl overflow-hidden rounded-none">
           
-          {/* ستون اول: متن‌ها */}
           <div className="p-8 md:p-12 flex flex-col justify-center bg-white border-b lg:border-b-0 lg:border-r border-slate-100">
             <div className="flex items-center gap-2 mb-6">
               <Building2 className="w-5 h-5 text-emerald-700" />
@@ -40,7 +37,6 @@ export default function AboutPage() {
               {t('description')}
             </p>
 
-            {/* کارت‌های کوچک ویژگی‌ها */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-slate-100">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-emerald-800">
@@ -60,20 +56,20 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* ستون دوم: عکس (پلِیس‌هولدر شارپ) */}
+
           <div className="relative min-h-[400px] bg-slate-100 flex items-center justify-center overflow-hidden group">
-            {/* دیزاین پس‌زمینه برای زمانی که عکس خالی است */}
+
             <div className="absolute inset-0 bg-emerald-900/5 mix-blend-multiply"></div>
             <div className="absolute inset-10 border-4 border-emerald-900/20 opacity-20"></div>
             
             <Image 
-              src="/travel.jpeg" // 🔥 آدرس تصویر فعلاً خالی است 🔥
+              src="/travel.jpeg"
               alt="About Flight Agency"
               fill
               className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
             />
             
-            {/* روی عکس یک لیبل قرار می‌دهیم تا خالی بودنش شیک باشد */}
+
             <div className="absolute bottom-6 right-6 bg-emerald-950 text-white p-4 rounded-none shadow-xl border-l-4 border-emerald-500">
                <ShieldCheck className="w-8 h-8 text-emerald-400 mb-2" />
                <div className="text-[10px] font-black uppercase tracking-widest">Sabre Powered</div>
@@ -84,7 +80,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* بخش پایین صفحه (امکانات کوتاه) */}
+
       <div className="container mx-auto px-4 mt-20 grid grid-cols-2 md:grid-cols-4 gap-4">
          {[1, 2, 3, 4].map((i) => (
            <div key={i} className="h-1 bg-emerald-100 relative">

@@ -2,10 +2,10 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
-// @ts-ignore - برای جلوگیری از ارور تایپ‌اسکریپت روی allowedDevOrigins
+
 const nextConfig: NextConfig = {
   
-  // 🔥 ۱. این بخش حیاتی برای لود شدن عکس پروفایل آژانس است 🔥
+
   images: {
     remotePatterns: [
       {
@@ -17,10 +17,10 @@ const nextConfig: NextConfig = {
     ],
   },
 
-  // ۲. تنظیمات قبلی خودتان (بدون تغییر)
+
   allowedDevOrigins: ['187.77.219.229', '0.0.0.0'], 
 
-  // ۳. تنظیمات هدرهای خودتان (بدون تغییر)
+
   async headers() {
     return [
       {

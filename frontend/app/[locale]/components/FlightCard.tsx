@@ -12,7 +12,7 @@ import { format } from 'date-fns';
 import { Users, ChevronDown, ChevronUp, Percent, Loader2, Save, PlaneTakeoff, ShieldAlert, Clock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-// تابع کمکی برای فرمت‌دهی زمان
+
 function formatDuration(minutes: number): string {
   if (!minutes || minutes <= 0) return '0m';
   const h = Math.floor(minutes / 60);
@@ -21,7 +21,7 @@ function formatDuration(minutes: number): string {
 }
 
 // ===================================================================
-// کامپوننت داخلی برای نمایش جزئیات سگمنت‌ها
+// segment detils
 // ===================================================================
 function FlightSegmentsDetail({ segments, t }: { segments: FlightSegment[], t: any }) {
   return (
@@ -73,7 +73,7 @@ function FlightSegmentsDetail({ segments, t }: { segments: FlightSegment[], t: a
 }
 
 // ===================================================================
-// کامپوننت اصلی کارت پرواز
+// air card
 // ===================================================================
 export function FlightCard({ flight }: { flight: FlightOption }) {
   const t = useTranslations('FlightCardRaw');

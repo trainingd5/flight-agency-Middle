@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from '@/i18n/routing'; // استفاده از روتر دوزبانه
-import { useAuth } from '../context/AuthContext'; // مسیر اصلاح شده
-import { useTranslations } from 'next-intl'; // هوک ترجمه
+import { useRouter } from '@/i18n/routing'; 
+import { useAuth } from '../context/AuthContext';
+import { useTranslations } from 'next-intl'; 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ShieldCheck, Users, CircleDollarSign, UserCog, Loader2 } from 'lucide-react';
 
@@ -18,7 +18,7 @@ export default function AdminPanelPage() {
   const router = useRouter();
   const [isChecking, setIsChecking] = useState(true);
 
-  // محافظت از صفحه و اطمینان از لود شدن استیت
+
   useEffect(() => {
     if (user === null) {
       if (typeof window !== 'undefined' && localStorage.getItem('token')) return;

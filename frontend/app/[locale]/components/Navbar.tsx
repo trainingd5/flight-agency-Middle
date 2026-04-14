@@ -20,7 +20,7 @@ export function Navbar() {
   
   const { user, loginState, logoutState } = useAuth();
   
-  // استیت‌ها
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoginTab, setIsLoginTab] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
@@ -32,7 +32,7 @@ export function Navbar() {
   const [name, setName] = useState('');
   const [role, setRole] = useState('User');
 
-  // مخفی کردن Navbar در صفحه لاگین ادمین
+
   if (pathname === '/admin') return null;
 
   const switchLanguage = (newLocale: 'en' | 'ar-IQ') => {
@@ -70,13 +70,13 @@ export function Navbar() {
     setIsLoading(false);
   };
 
-  // تشخیص امن نقش‌ها
+
   const rolesRawString = JSON.stringify(user?.roles || []).toLowerCase();
   const isAgency = rolesRawString.includes('agency');
   const isAdmin = rolesRawString.includes('admin');
   const isUser = rolesRawString.includes('user') && !isAgency && !isAdmin;
 
-  // تعریف دسترسی آیتم‌های منو
+
   const menuItems = [
     { href: '/', label: t('home'), icon: Home, showTo: 'all' },
     { href: '/about', label: t('about'), icon: Info, showTo: 'all' },
@@ -89,8 +89,8 @@ export function Navbar() {
 
   const canShow = (itemShowTo: string) => {
     if (itemShowTo === 'all') return true;
-    if (!user) return false; // هیچ لاگین‌نکرده‌ای نباید آیتم‌های پایین را ببیند
-    if (itemShowTo === 'logged_in_users') return true; // چون قبلا چک کردیم user وجود دارد
+    if (!user) return false; 
+    if (itemShowTo === 'logged_in_users') return true;
     if (itemShowTo === 'agency_admin' && (isAgency || isAdmin)) return true;
     if (itemShowTo === 'admin' && isAdmin) return true;
     return false;
@@ -103,11 +103,11 @@ export function Navbar() {
       <nav className="bg-emerald-950 text-white py-3 px-4 md:px-6 border-b border-emerald-900 shadow-sm relative z-50">
         
         {/* =========================================================
-            نسخه دسکتاپ
+           desktop
         ========================================================= */}
         <div className="hidden md:flex justify-between items-center w-full">
           
-          {/* سمت چپ: لوگو + منوها */}
+
           <div className="flex items-center gap-8">
             <Link href="/">
               <div className="flex items-center gap-2 cursor-pointer font-black text-lg text-emerald-400">
@@ -129,7 +129,7 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* سمت راست: تغییر زبان + اطلاعات کاربر / دکمه لاگین */}
+
           <div className="flex items-center gap-6">
             <button 
               onClick={() => switchLanguage(locale === 'en' ? 'ar-IQ' : 'en')} 
@@ -159,7 +159,7 @@ export function Navbar() {
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-[360px] p-0 bg-white rounded-none border-emerald-800 shadow-2xl gap-0">
-                   {/* محتوای مودال در پایین قرار دارد */}
+
                 </DialogContent>
               </Dialog>
             )}
@@ -167,11 +167,11 @@ export function Navbar() {
         </div>
 
         {/* =========================================================
-            نسخه موبایل
+             mobile
         ========================================================= */}
         <div className="md:hidden flex items-center justify-between w-full h-10">
           
-          {/* سمت چپ: دکمه لاگین یا اسم کاربر */}
+
           <div className="flex-1 flex justify-start">
             {user ? (
               <div className="flex items-center gap-2">
@@ -188,7 +188,7 @@ export function Navbar() {
             )}
           </div>
 
-          {/* وسط: لوگو */}
+
           <div className="flex-1 flex justify-center">
             <Link href="/">
               <div className="flex items-center gap-1.5 cursor-pointer font-black tracking-tighter text-lg text-emerald-400">
@@ -197,7 +197,7 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* سمت راست: منوی همبرگری */}
+
           <div className="flex-1 flex justify-end">
             <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-1.5 border border-emerald-800 text-emerald-300 hover:text-white hover:bg-emerald-900 transition-colors">
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -207,14 +207,14 @@ export function Navbar() {
       </nav>
 
       {/* =========================================================
-          محتوای منوی کشویی موبایل (پس‌زمینه سفید)
+         menu content
       ========================================================= */}
       <div className={cn(
         "md:hidden fixed top-[65px] bottom-0 left-0 right-0 bg-white z-40 p-6 transform transition-transform duration-300 ease-in-out border-t border-slate-200 shadow-2xl flex flex-col",
         isMobileMenuOpen ? "translate-x-0" : "translate-x-full" 
       )}>
         
-        {/* لیست منوها */}
+        {/*  menu list */}
         <div className="flex-1 overflow-y-auto">
           <div className="flex flex-col gap-2">
             {filteredMenuItems.map(item => (
@@ -233,7 +233,7 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* بخش پایین منو: تغییر زبان */}
+
         <div className="pt-6 border-t border-slate-200 mt-auto pb-4">
           <p className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] mb-3 text-center">Select Language</p>
           <div className="flex gap-2">
@@ -254,7 +254,7 @@ export function Navbar() {
       </div>
 
       {/* =========================================================
-          محتوای مودال لاگین/ثبت‌نام
+         login content
       ========================================================= */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="sm:max-w-[380px] p-0 bg-white rounded-none border-emerald-800 shadow-2xl gap-0">

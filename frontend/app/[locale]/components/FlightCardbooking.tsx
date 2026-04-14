@@ -52,7 +52,6 @@ function safeImageUrl(url: string | null | undefined): string {
     return url;
   }
 
-  // در نهایت اگر هیچ‌کدام نبود، عکس پیش‌فرض را برگردان
   return '/default-avatar.png';
 }
 
@@ -67,7 +66,6 @@ function formatDuration(minutes: number) {
   return `${h > 0 ? `${h}h ` : ''}${m > 0 ? `${m}m` : ''}`.trim();
 }
 
-// کامپوننت نمایش سگمنت‌ها (مسیر پرواز)
 function FlightSegmentsDetail({ segments, t }: { segments: FlightSegment[], t: any }) {
   if (!segments || segments.length === 0) return <div className="text-slate-400">{t('noSegmentData')}</div>;
   
@@ -121,7 +119,7 @@ function FlightSegmentsDetail({ segments, t }: { segments: FlightSegment[], t: a
 export function FlightCardbooking({ flight }: { flight: any }) {
   const { user } = useAuth();
   const router = useRouter();
-  const t = useTranslations('FlightCard'); // 🔥 فراخوانی متون ترجمه
+  const t = useTranslations('FlightCard'); 
 
   const [isExpanded, setIsExpanded] = useState(false);
   
@@ -178,7 +176,7 @@ export function FlightCardbooking({ flight }: { flight: any }) {
       >
         <div className="bg-emerald-50/50 px-3 py-2 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-         {/* تصویر پروفایل آژانس */}
+
             <div className="w-6 h-6 rounded-none overflow-hidden border border-emerald-200 bg-white flex-shrink-0 relative">
                <Image 
                  src={safeImageUrl(flight.agencyProfileImage)} 

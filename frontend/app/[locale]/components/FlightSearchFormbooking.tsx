@@ -13,7 +13,7 @@ import { Calendar } from '../../../components/ui/calendar';
 import { Form, FormControl, FormField, FormItem } from '../../../components/ui/form';
 import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/popover';
 import { AirportSelector } from './AirportSelector';
-import { useTranslations } from 'next-intl'; // 🔥 ایمپورت هوک ترجمه
+import { useTranslations } from 'next-intl';
 
 import { airports } from '@/lib/constants';
 
@@ -29,8 +29,7 @@ export function FlightSearchFormbooking() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isSearching, setIsSearching] = useState(false);
-    const t = useTranslations('SearchForm'); // 🔥 فراخوانی متون ترجمه
-
+    const t = useTranslations('SearchForm'); 
 
   useEffect(() => { setIsSearching(false); }, [searchParams]);
 
@@ -46,7 +45,7 @@ export function FlightSearchFormbooking() {
   function onSubmit(values: z.infer<typeof FormSchema>) {
     setIsSearching(true);
     const params = new URLSearchParams({
-      mode: 'agency', // این پارامتر به صفحه میگوید بلیت آژانس لود کن
+      mode: 'agency', 
       origin: values.origin,
       destination: values.destination,
       date: format(values.departureDate, 'yyyy-MM-dd'),

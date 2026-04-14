@@ -15,7 +15,7 @@ import { Loader2, Save, UserCog, PlaneTakeoff, Clock, LayoutDashboard, TicketChe
 import Image from 'next/image';
 import { format } from 'date-fns';
 
-// تابع کمکی برای ساخت آدرس صحیح عکس
+
 const getImageUrl = (url: string | null | undefined) => {
   if (!url || url === '/default-avatar.png') return '/default-avatar.png';
   if (url.startsWith('http') || url.startsWith('blob:') || url.startsWith('data:')) return url;
@@ -28,10 +28,10 @@ export default function AgencyPanelPage() {
   const { user, loginState } = useAuth();
   const router = useRouter();
 
-  // --- استیت‌های کنترل دسترسی ---
+
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
-  // --- استیت‌های مربوط به پروفایل ---
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -39,15 +39,15 @@ export default function AgencyPanelPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
 
-  // --- استیت‌های مربوط به لیست پروازها (داشبورد/آرشیو) ---
+
   const [myFlights, setMyFlights] = useState<any[]>([]);
   const [loadingFlights, setLoadingFlights] = useState(true);
 
-  // --- استیت‌های مربوط به بلیت‌های فروخته شده (فروش‌ها) ---
+
   const [soldTickets, setSoldTickets] = useState<any[]>([]);
   const [loadingSoldTickets, setLoadingSoldTickets] = useState(true);
 
-  // ۱. کنترل دسترسی اصلی
+
   useEffect(() => {
     const checkAuthAndLoadData = async () => {
       if (user === null) {
@@ -74,7 +74,7 @@ export default function AgencyPanelPage() {
     checkAuthAndLoadData();
   }, [user, router]); 
 
-  // ۲. توابع دریافت اطلاعات از سرور
+
   const fetchMyFlights = async () => {
     setLoadingFlights(true);
     const res = await getMyAgencyFlights();
@@ -89,7 +89,7 @@ export default function AgencyPanelPage() {
     setLoadingSoldTickets(false);
   };
 
-  // ۳. هندلرهای فرم پروفایل
+
   const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -129,7 +129,7 @@ export default function AgencyPanelPage() {
     setTimeout(() => setMessage(null), 3000);
   };
 
-  // --- نمایش لودینگ اولیه ---
+
   if (isCheckingAuth) {
     return (
       <div className="flex items-center justify-center h-screen bg-slate-50">
@@ -143,12 +143,12 @@ export default function AgencyPanelPage() {
     );
   }
 
-  // --- رندر اصلی پنل ---
+
   return (
     <main className="min-h-screen bg-slate-100 p-4 md:p-8 font-sans">
       <div className="max-w-6xl mx-auto">
         
-        {/* هدر پنل */}
+
         <div className="mb-6 flex items-center gap-3">
           <div className="bg-emerald-900 p-2 text-white shadow-sm">
              <LayoutDashboard className="w-6 h-6" />
@@ -159,7 +159,7 @@ export default function AgencyPanelPage() {
           </div>
         </div>
 
-        {/* تب‌ها */}
+
         <Tabs defaultValue="dashboard" className="w-full">
           <TabsList className="grid w-full grid-cols-3 bg-slate-200 rounded-none h-12 p-0 shadow-sm">
             <TabsTrigger value="dashboard" className="rounded-none text-xs font-black uppercase tracking-widest data-[state=active]:bg-emerald-800 data-[state=active]:text-white h-full transition-all">
@@ -173,7 +173,7 @@ export default function AgencyPanelPage() {
             </TabsTrigger>
           </TabsList>
           
-          {/* ================= تب ۱: آرشیو پروازهای ذخیره شده ================= */}
+
           <TabsContent value="dashboard" className="mt-6">
             <Card className="rounded-none border-slate-300 shadow-md">
               <CardHeader className="bg-slate-50 border-b border-slate-200 py-4">
@@ -224,7 +224,7 @@ export default function AgencyPanelPage() {
             </Card>
           </TabsContent>
 
-          {/* ================= تب ۲: بلیت‌های فروخته شده ================= */}
+          {/* ================= tab2================= */}
           <TabsContent value="sales" className="mt-6">
             <Card className="rounded-none border-slate-300 shadow-md">
               <CardHeader className="bg-emerald-950 text-white border-b border-emerald-900 py-4">
@@ -285,7 +285,7 @@ export default function AgencyPanelPage() {
             </Card>
           </TabsContent>
 
-          {/* ================= تب ۳: تنظیمات پروفایل ================= */}
+          {/* ================= tab3================= */}
           <TabsContent value="settings" className="mt-6">
             <form onSubmit={handleSubmitProfile}>
               <Card className="rounded-none border-slate-300 shadow-md">
@@ -296,7 +296,6 @@ export default function AgencyPanelPage() {
                   </div>
                 </CardHeader>
                 <CardContent className="p-6 space-y-6">
-                  {/* بخش آپلود عکس */}
                   <div className="flex items-center gap-6 pb-6 border-b border-slate-100">
                     <div className="relative w-20 h-20 bg-slate-200 border border-slate-300">
                        <Image src={getImageUrl(imagePreview)} alt="Agency Logo" fill className="object-cover" />
@@ -309,7 +308,7 @@ export default function AgencyPanelPage() {
                     </div>
                   </div>
 
-                  {/* فرم اطلاعات */}
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-1">
                       <Label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('nameLabel')}</Label>
